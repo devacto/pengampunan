@@ -1,0 +1,43 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('quotes', id);
+if (!entry) {
+  throw new Error(`Quote entry not found: ${id}`);
+}
+const { text, source, ref, url } = entry.data;
+---
+
+<figure class="quote">
+  <blockquote>
+    <p>{text}</p>
+  </blockquote>
+  <figcaption>
+    &mdash; {source}, {url ? <a href={url}>{ref}</a> : ref}
+  </figcaption>
+</figure>
+
+<style>
+  .quote {
+    margin: 2rem 0;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 3px solid var(--accent);
+  }
+
+  blockquote {
+    margin: 0;
+    font-style: italic;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9em;
+    font-style: normal;
+    color: var(--ink-soft);
+  }
+</style>

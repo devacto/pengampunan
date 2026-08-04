@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Quote from '../components/Quote.astro';
+import Sadar from '../components/stages/Sadar.astro';
+import Siap from '../components/stages/Siap.astro';
+import Pergi from '../components/stages/Pergi.astro';
+import Kembali from '../components/stages/Kembali.astro';
+
+const title = 'Pengampunan — Alami Kerahiman Allah melalui Sakramen Tobat';
+const description =
+  'Mengapa hidup dalam dosa berat? Panduan lengkap Sakramen Tobat dalam Bahasa Indonesia: apa itu keadaan rahmat, cara mempersiapkan diri, apa yang terjadi di kamar pengakuan, dan ke mana pergi mengaku dosa di Jakarta.';
+---
+
+<Base title={title} description={description}>
+  <main>
+    <header id="atas" class="opening">
+      <h1>Mengapa hidup dalam dosa berat?</h1>
+      <p class="invitation">Alami kerahiman Allah sekarang melalui Sakramen Tobat.</p>
+      <nav aria-label="Empat langkah perjalanan">
+        <a href="#sadar">Sadar</a><span aria-hidden="true"> &middot; </span><a href="#siap">Siap</a><span aria-hidden="true"> &middot; </span><a href="#pergi">Pergi</a><span aria-hidden="true"> &middot; </span><a href="#kembali">Kembali</a>
+      </nav>
+      <Quote id="eg-3" />
+    </header>
+
+    <Sadar />
+    <Siap />
+    <Pergi />
+    <Kembali />
+  </main>
+</Base>
+
+<style>
+  .opening {
+    margin-block-start: 4rem;
+  }
+
+  .invitation {
+    font-size: 1.25em;
+    color: var(--accent-ink);
+  }
+
+  nav {
+    margin-block: 1.5rem;
+    font-size: 0.95em;
+  }
+
+  nav a {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+</style>
