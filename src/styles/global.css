@@ -119,3 +119,14 @@ ol {
 li {
   margin-block: 0.4em;
 }
+
+/* Lead line closing each stage: the page never dead-ends (R4). */
+.lead-next {
+  margin-block-start: 2.5rem;
+  font-style: italic;
+}
+
+.lead-next a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}

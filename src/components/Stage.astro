@@ -1,0 +1,40 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="stage" aria-labelledby={`${id}-judul`}>
+  <p class="stage-label"><a href="#atas">Pengampunan &middot; kembali ke atas</a></p>
+  <h2 id={`${id}-judul`}>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .stage {
+    margin-block: 4.5rem;
+  }
+
+  .stage-label {
+    margin-block-end: 0.25rem;
+    font-size: 0.78em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stage-label a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+  }
+
+  .stage-label a:hover,
+  .stage-label a:focus-visible {
+    color: var(--accent-ink);
+    text-decoration: underline;
+  }
+</style>
