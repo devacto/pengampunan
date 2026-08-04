@@ -5,11 +5,12 @@ interface Props {
 }
 
 const { id, title } = Astro.props;
+const headingId = `${id}-judul`;
 ---
 
-<section id={id} class="stage" aria-labelledby={`${id}-judul`}>
+<section id={id} class="stage" aria-labelledby={headingId}>
   <p class="stage-label"><a href="#atas">Pengampunan &middot; kembali ke atas</a></p>
-  <h2 id={`${id}-judul`}>{title}</h2>
+  <h2 id={headingId}>{title}</h2>
   <slot />
 </section>
 
