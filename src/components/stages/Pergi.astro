@@ -186,7 +186,7 @@ import Quote from '../Quote.astro';
       janji dengan Romo. Terima kasih banyak.
     </p>
     <p class="pesan-aksi">
-      <button type="button" id="salin-pesan">Salin pesan</button>
+      <button type="button" id="salin-pesan" hidden>Salin pesan</button>
       <span id="salin-status" aria-live="polite"></span>
     </p>
   </div>
@@ -196,16 +196,15 @@ import Quote from '../Quote.astro';
       var status = document.getElementById('salin-status');
       var pesan = document.getElementById('pesan-paroki');
       if (!tombol || !status || !pesan) return;
-      if (!navigator.clipboard || !navigator.clipboard.writeText) {
-        tombol.hidden = true;
-        return;
-      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      tombol.hidden = false;
       var labelAwal = tombol.textContent;
+      var teks = pesan.textContent.replace(/\s+/g, ' ').trim();
       var timer;
       tombol.addEventListener('click', function () {
-        var teks = pesan.textContent.replace(/\s+/g, ' ').trim();
         navigator.clipboard.writeText(teks).then(
           function () {
+            if (tombol.hidden) return;
             tombol.textContent = 'Disalin!';
             status.textContent = 'Pesan tersalin.';
             clearTimeout(timer);
@@ -215,6 +214,7 @@ import Quote from '../Quote.astro';
             }, 2000);
           },
           function () {
+            clearTimeout(timer);
             tombol.hidden = true;
             status.textContent = 'Salin manual teks di atas.';
           }
@@ -240,35 +240,6 @@ import Quote from '../Quote.astro';
 
   .doa {
     margin-block: 1.25rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--bg-raise);
-    border: 1px solid var(--rule);
-    border-inline-start: 3px solid var(--accent);
-    border-radius: 4px;
-  }
-
-  .doa > p:first-child {
-    margin-block-start: 0;
-    font-style: italic;
-  }
-
-  .doa-ref {
-    margin-block-end: 0;
-    font-size: 0.85em;
-    color: var(--ink-soft);
-  }
-
-  .pesan {
-    margin-block: 2rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--bg-raise);
-    border: 1px solid var(--rule);
-    border-inline-start: 3px solid var(--accent);
-    border-radius: 4px;
-  }
-
-  .pesan > p:first-child {
-    margin-block-start: 0;
   }
 
   .pesan-aksi {
